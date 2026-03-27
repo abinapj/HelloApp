@@ -2,16 +2,18 @@ package org.example;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+public class HelloApp {
     public static void main(String[] args) {
         StringBuilder nameBuilder = new StringBuilder();
-        boolean first = true;
+        String names = null;
         for (String name : args) {
-            if (!first) {
-                nameBuilder.append(",");
+            nameBuilder.append(name).append(", ");
+            if (nameBuilder.length() > 0) {
+                names = nameBuilder.substring(0, nameBuilder.length() - 2);
+            } else {
+                names = "world";
             }
-            nameBuilder.append(name);
-            first = false;
         }
+        System.out.println("Hello, " + names + "!");
     }
 }
