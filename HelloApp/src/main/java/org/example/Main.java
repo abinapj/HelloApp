@@ -4,16 +4,19 @@ package org.example;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class HelloApp {
     public static void main(String[] args) {
-        StringBuilder nameBuilder = new StringBuilder();
-        String names = null;
-        for (String name : args) {
-            nameBuilder.append(name).append(", ");
-            if (nameBuilder.length() > 0) {
-                names = nameBuilder.substring(0, nameBuilder.length() - 2);
-            } else {
-                names = "world";
-            }
+        String message;
+
+        // Check if any names are provided
+        if (args.length > 0) {
+            // Join all names with comma
+            String names = String.join(", ", args);
+            message = "Hello, " + names + "!";
+        } else {
+            // Default message
+            message = "Hello, World!";
         }
-        System.out.println("Hello, " + names + "!");
+
+        // Display the greeting
+        System.out.println(message);
     }
 }
